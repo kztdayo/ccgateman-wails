@@ -55,6 +55,6 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background-color: #F8FAFD;
+    background-color: #050403; /* m3-surface（MAGI 黒地）と同値 */
   }
 </style>

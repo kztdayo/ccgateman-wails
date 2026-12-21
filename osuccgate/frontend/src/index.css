@@ -3,25 +3,153 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    /* ネイティブのスクロールバー・select・日付ピッカーを暗色で描画する */
+    color-scheme: dark;
+  }
+
   html, body {
-    @apply bg-m3-surface text-m3-on-surface antialiased;
-    font-family: 'Roboto', 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif;
+    @apply bg-m3-surface text-m3-on-surface antialiased font-sans;
+  }
+
+  ::selection {
+    background: theme('colors.m3.primary');
+    color: theme('colors.m3.on-primary');
+  }
+
+  /* スクロールバー: 角型・オレンジ（WebView2 / Chromium） */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: theme('colors.m3.surface');
+    border-left: 1px solid theme('colors.m3.outline-variant');
+  }
+  ::-webkit-scrollbar-thumb {
+    background: theme('colors.m3.outline-variant');
+    border: 2px solid theme('colors.m3.surface');
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: theme('colors.m3.primary');
+  }
+
+  /* 走査線: ブラウン管風の薄い横縞を全画面に重ねる（操作は透過） */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.14) 0,
+      rgba(0, 0, 0, 0.14) 1px,
+      transparent 1px,
+      transparent 3px
+    );
   }
 }
 
 @layer components {
   /* ========================================================================
-     Material Design 3 (M3) × デジタル庁デザインシステム (DADS) 統合トークン
-     - M3 の面階層・角丸・軽量 transition-colors (WebKitGTK/WebView2最適化) を維持
-     - DADS 準拠の 2重フォーカスインジケーター (#FFD43D + #000000) と明確なボタン階層
-     - 44px 基準の操作ターゲット領域、色のみに依存しない形状区別、aria-disabled 対応
+     MAGI システム デザイントークン
+     - 黒地 + オレンジの端末画面。角丸なし・太い罫線・四隅のブラケット・六角形グリッド
+     - 面階層（surface-container-*）とコンポーネント名（m3-*）は既存のまま、配色と形状のみ差し替え
+     - DADS 準拠の 2重フォーカスインジケーター（暗色背景向けに 黒 + #FFD43D へ変更）、
+       44px 基準の操作ターゲット領域、色のみに依存しない形状区別、aria-disabled 対応は維持
      ======================================================================== */
 
+  /* --- 四隅ブラケット付きフレーム -----------------------------------------
+     背景画像のグラデーションで四隅の L 字を描く（position を変更しないため
+     既存レイアウトや絶対配置の子要素に影響しない）。
+     長さ・太さ・内側余白は CSS 変数で調整する。 */
+  .magi-frame,
+  .m3-card-elevated,
+  .m3-card-filled {
+    --bk-color: theme('colors.m3.primary');
+    --bk-len: 14px;
+    --bk-th: 2px;
+    --bk-off: 4px;
+    background-image:
+      linear-gradient(var(--bk-color), var(--bk-color)),
+      linear-gradient(var(--bk-color), var(--bk-color)),
+      linear-gradient(var(--bk-color), var(--bk-color)),
+      linear-gradient(var(--bk-color), var(--bk-color)),
+      linear-gradient(var(--bk-color), var(--bk-color)),
+      linear-gradient(var(--bk-color), var(--bk-color)),
+      linear-gradient(var(--bk-color), var(--bk-color)),
+      linear-gradient(var(--bk-color), var(--bk-color));
+    background-repeat: no-repeat;
+    background-size:
+      var(--bk-len) var(--bk-th), var(--bk-th) var(--bk-len),
+      var(--bk-len) var(--bk-th), var(--bk-th) var(--bk-len),
+      var(--bk-len) var(--bk-th), var(--bk-th) var(--bk-len),
+      var(--bk-len) var(--bk-th), var(--bk-th) var(--bk-len);
+    background-position:
+      left var(--bk-off) top var(--bk-off), left var(--bk-off) top var(--bk-off),
+      right var(--bk-off) top var(--bk-off), right var(--bk-off) top var(--bk-off),
+      left var(--bk-off) bottom var(--bk-off), left var(--bk-off) bottom var(--bk-off),
+      right var(--bk-off) bottom var(--bk-off), right var(--bk-off) bottom var(--bk-off);
+  }
+
+  /* 大きなパネル（キオスクのメインカード・モーダル）用: ブラケットを太く長く */
+  .magi-frame {
+    --bk-len: 22px;
+    --bk-th: 3px;
+    --bk-off: 8px;
+  }
+
   .m3-card-elevated {
-    @apply bg-m3-surface-container-lowest rounded-3xl border border-m3-outline-variant shadow-m3-1;
+    @apply bg-m3-surface-container-lowest border border-m3-outline-variant shadow-m3-1;
   }
   .m3-card-filled {
-    @apply bg-m3-surface-container-low rounded-3xl border border-m3-outline-variant;
+    @apply bg-m3-surface-container-low border border-m3-outline-variant;
+  }
+
+  /* 六角形グリッド（MAGI の背景パターン）+ 周辺減光 */
+  .magi-grid {
+    background-image:
+      radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.7) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100' fill='none' stroke='%23ff6b00' stroke-opacity='0.13'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34' fill='none' stroke='%23ff6b00' stroke-opacity='0.13'/%3E%3C/svg%3E");
+    background-size: 100% 100%, 84px 150px;
+  }
+
+  /* 警告ストライプ（NERV の注意喚起帯）。装飾専用 */
+  .magi-hazard {
+    background: repeating-linear-gradient(
+      -45deg,
+      theme('colors.m3.primary') 0,
+      theme('colors.m3.primary') 10px,
+      theme('colors.m3.surface-dim') 10px,
+      theme('colors.m3.surface-dim') 20px
+    );
+  }
+
+  /* 六角形のアイコン枠（外周オレンジ + 内側ダーク）。中身は text 色で描画する */
+  .magi-hex {
+    position: relative;
+    isolation: isolate;
+    background: theme('colors.m3.primary');
+    clip-path: polygon(25% 2%, 75% 2%, 100% 50%, 75% 98%, 25% 98%, 0 50%);
+  }
+  .magi-hex::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    z-index: -1;
+    background: theme('colors.m3.primary-container');
+    clip-path: polygon(25% 2%, 75% 2%, 100% 50%, 75% 98%, 25% 98%, 0 50%);
+  }
+
+  /* 見出し・判定表示用の発光 */
+  .magi-glow {
+    text-shadow: 0 0 10px rgba(255, 107, 0, 0.55);
+  }
+
+  /* 極太明朝（font-magi）は合成ボールドで滲ませない */
+  .font-magi {
+    font-synthesis: none;
   }
 
   /* 氏名表示の視認性向上（半角スペース1つでも語間を明瞭に表示） */
@@ -29,63 +157,60 @@
     word-spacing: 0.25em;
   }
 
-  /* DADS 規定 2重フォーカスインジケーター */
+  /* DADS 規定 2重フォーカスインジケーター
+     暗色背景向け: 内側に黒、外側に #FFD43D。outline は forced-colors（高コントラストモード）用に残す */
   .dads-focus:focus-visible,
   .m3-btn-filled:focus-visible,
   .m3-btn-tonal:focus-visible,
   .m3-btn-outlined:focus-visible,
+  .m3-btn-neutral:focus-visible,
   .m3-btn-text:focus-visible,
   .m3-btn-danger:focus-visible,
   .m3-btn-danger-outlined:focus-visible,
   .m3-btn-warning:focus-visible,
   .m3-input-outlined:focus-visible {
-    outline: 4px solid #000000;
+    outline: 2px solid transparent;
     outline-offset: 2px;
-    box-shadow: 0 0 0 2px #ffd43d;
+    box-shadow: 0 0 0 2px #000000, 0 0 0 5px #ffd43d;
   }
 
-  /* 1. 塗りボタン (Solid Fill / Primary) */
+  /* 1. 塗りボタン (Solid Fill / Primary) — ホバーで白黒反転（端末の選択表示） */
   .m3-btn-filled {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-m3-primary hover:bg-[#00118F] active:bg-[#000B5C] text-m3-on-primary font-bold text-xs px-5 min-h-[40px] border-2 border-transparent shadow-m3-1 transition-colors duration-150 whitespace-nowrap disabled:opacity-40 aria-disabled:opacity-40 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 bg-m3-primary hover:bg-m3-surface-container-lowest active:bg-m3-primary-container text-m3-on-primary hover:text-m3-primary font-bold tracking-wide text-xs px-5 min-h-[40px] border-2 border-m3-primary shadow-m3-1 transition-colors duration-150 whitespace-nowrap disabled:opacity-40 aria-disabled:opacity-40 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed;
   }
 
-  /* 2. トーナルボタン (M3 Filled Tonal) */
+  /* 2. トーナルボタン (Filled Tonal) */
   .m3-btn-tonal {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-m3-secondary-container hover:bg-sky-200 text-m3-on-secondary-container font-bold text-xs px-4 min-h-[38px] border border-m3-outline-variant/60 transition-colors duration-150 whitespace-nowrap disabled:opacity-40 aria-disabled:opacity-40 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 bg-m3-secondary-container hover:bg-m3-surface-container-highest text-m3-on-secondary-container font-bold tracking-wide text-xs px-4 min-h-[38px] border border-m3-outline transition-colors duration-150 whitespace-nowrap disabled:opacity-40 aria-disabled:opacity-40 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed;
   }
 
   /* 3. アウトラインボタン (DADS Outline / Secondary) */
   .m3-btn-outlined {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-m3-primary bg-m3-surface-container-lowest hover:bg-m3-primary-container/50 active:bg-m3-primary-container text-m3-primary font-bold text-xs px-4 min-h-[38px] transition-colors duration-150 whitespace-nowrap disabled:opacity-40 aria-disabled:opacity-40 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 border-2 border-m3-primary bg-m3-surface-container-lowest hover:bg-m3-primary-container active:bg-m3-primary/30 text-m3-primary font-bold tracking-wide text-xs px-4 min-h-[38px] transition-colors duration-150 whitespace-nowrap disabled:opacity-40 aria-disabled:opacity-40 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed;
   }
 
   /* 3b. ニュートラルアウトライン (キャンセル・クリア等の補助二次操作) */
   .m3-btn-neutral {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border-[1.5px] border-m3-outline bg-m3-surface-container-lowest hover:bg-m3-surface-container-high active:bg-m3-surface-container-highest text-m3-on-surface font-bold text-xs px-4 min-h-[38px] transition-colors duration-150 whitespace-nowrap disabled:opacity-40 aria-disabled:opacity-40 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed;
-  }
-  .m3-btn-neutral:focus-visible {
-    outline: 4px solid #000000;
-    outline-offset: 2px;
-    box-shadow: 0 0 0 2px #ffd43d;
+    @apply inline-flex items-center justify-center gap-2 border-[1.5px] border-m3-outline bg-m3-surface-container-lowest hover:bg-m3-surface-container-high hover:border-m3-primary active:bg-m3-surface-container-highest text-m3-on-surface font-bold tracking-wide text-xs px-4 min-h-[38px] transition-colors duration-150 whitespace-nowrap disabled:opacity-40 aria-disabled:opacity-40 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed;
   }
 
   /* 4. テキストボタン (DADS Text Button / 下線付き) */
   .m3-btn-text {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-transparent hover:bg-m3-primary-container/50 text-m3-primary font-bold text-xs px-3 min-h-[34px] underline underline-offset-4 transition-colors duration-150 whitespace-nowrap disabled:opacity-40 aria-disabled:opacity-40 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-1.5 bg-transparent hover:bg-m3-primary-container text-m3-primary font-bold text-xs px-3 min-h-[34px] underline underline-offset-4 transition-colors duration-150 whitespace-nowrap disabled:opacity-40 aria-disabled:opacity-40 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed;
   }
 
   /* 5. 破壊的操作ボタン (DADS Error Solid / Outlined) */
   .m3-btn-danger {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-m3-error hover:bg-[#8C1D18] text-m3-on-error font-bold text-xs px-5 min-h-[40px] border-2 border-transparent shadow-m3-1 transition-colors duration-150 whitespace-nowrap disabled:opacity-40 aria-disabled:opacity-40 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 bg-m3-error hover:bg-m3-surface-container-lowest text-m3-on-error hover:text-m3-error font-bold tracking-wide text-xs px-5 min-h-[40px] border-2 border-m3-error shadow-m3-1 transition-colors duration-150 whitespace-nowrap disabled:opacity-40 aria-disabled:opacity-40 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed;
   }
 
   .m3-btn-danger-outlined {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-m3-error bg-m3-surface-container-lowest hover:bg-m3-error-container text-m3-error font-bold text-xs px-3.5 min-h-[34px] transition-colors duration-150 whitespace-nowrap disabled:opacity-40 aria-disabled:opacity-40 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-1.5 border-2 border-m3-error bg-m3-surface-container-lowest hover:bg-m3-error-container text-m3-error font-bold tracking-wide text-xs px-3.5 min-h-[34px] transition-colors duration-150 whitespace-nowrap disabled:opacity-40 aria-disabled:opacity-40 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed;
   }
 
   /* 6. 注意アクションボタン (Warning) */
   .m3-btn-warning {
-    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-m3-warning hover:bg-[#8F4D00] text-m3-on-warning font-bold text-xs px-4 min-h-[36px] border-2 border-transparent shadow-m3-1 transition-colors duration-150 whitespace-nowrap disabled:opacity-40 aria-disabled:opacity-40 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-1.5 bg-m3-warning hover:bg-m3-surface-container-lowest text-m3-on-warning hover:text-m3-warning font-bold tracking-wide text-xs px-4 min-h-[36px] border-2 border-m3-warning shadow-m3-1 transition-colors duration-150 whitespace-nowrap disabled:opacity-40 aria-disabled:opacity-40 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed;
   }
 
   /* サイズ調整 (DADS 44px 大サイズ / テーブル内コンパクトサイズ) */
@@ -104,6 +229,6 @@
   }
 
   .m3-input-outlined {
-    @apply w-full text-xs px-4 py-2.5 rounded-xl bg-m3-surface-container-lowest border border-m3-outline text-m3-on-surface placeholder:text-m3-on-surface-variant focus:outline-none focus:border-m3-primary transition-colors duration-150;
+    @apply w-full text-xs px-4 py-2.5 bg-m3-surface-container-lowest border border-m3-outline text-m3-on-surface placeholder:text-m3-on-surface-variant focus:outline-none focus:border-m3-primary transition-colors duration-150;
   }
 }

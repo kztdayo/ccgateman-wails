@@ -115,7 +115,7 @@
 </script>
 
 <div 
-  class="h-screen w-full p-4 sm:p-6 bg-m3-surface-container-low flex flex-col justify-center items-center gap-4 relative cursor-pointer select-none overflow-y-auto"
+  class="magi-grid h-screen w-full p-4 sm:p-6 bg-m3-surface flex flex-col justify-center items-center gap-4 relative cursor-pointer select-none overflow-y-auto"
   on:click={focusInput}
 >
   <!-- 右上の管理者画面切替ボタン (M3 × DADS: 簡潔ラベル + aria-label) -->
@@ -144,13 +144,16 @@
     autocomplete="off" 
   />
 
-  <!-- メイン M3 Surface Container Card -->
-  <div class="w-full max-w-3xl bg-m3-surface-container-lowest rounded-[32px] border border-m3-outline-variant shadow-m3-2 px-8 py-8 sm:px-12 sm:py-10 text-center">
+  <!-- 警告ストライプ（装飾。メインカード上辺に接する） -->
+  <div class="magi-hazard shrink-0 w-full max-w-3xl h-2 -mb-4" aria-hidden="true"></div>
+
+  <!-- メイン MAGI パネル（四隅ブラケット付きフレーム） -->
+  <div class="magi-frame w-full max-w-3xl bg-m3-surface-container-lowest border-2 border-m3-primary shadow-m3-3 px-8 py-8 sm:px-12 sm:py-10 text-center">
     <!-- ヘッダータイトル & サブタイトル -->
-    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-m3-primary-container/60 text-m3-on-primary-container text-xs font-bold tracking-wider uppercase mb-2.5">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-m3-primary text-m3-on-primary text-xs font-bold tracking-[0.25em] uppercase mb-2.5">
       Create Center Gate System
     </div>
-    <h1 class="text-3xl sm:text-4xl font-extrabold text-m3-on-surface tracking-tight mb-6">
+    <h1 class="font-magi magi-glow text-3xl sm:text-4xl font-extrabold text-m3-on-surface tracking-[0.12em] mb-6">
       入退室管理システム
     </h1>
 
@@ -159,13 +162,13 @@
         <!-- 待機中画面 (M3 Clean Tonal State) -->
         <div id="content" class="animate-fade flex flex-col items-center w-full max-w-xl">
           <!-- ソフトなアイコンコンテナ -->
-          <div class="w-24 h-24 rounded-[26px] bg-m3-primary-container text-m3-primary flex items-center justify-center mb-6 shadow-m3-1">
+          <div class="magi-hex w-24 h-24 text-m3-primary flex items-center justify-center mb-6">
             <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
             </svg>
           </div>
 
-          <div class="text-3xl sm:text-5xl font-extrabold text-m3-on-surface tracking-tight leading-tight">
+          <div class="font-magi magi-glow text-3xl sm:text-5xl font-extrabold text-m3-on-surface tracking-wide leading-tight">
             学生証を通してください
           </div>
           <div class="text-lg sm:text-xl text-m3-on-surface-variant font-medium mt-3">
@@ -173,7 +176,7 @@
           </div>
 
           <!-- M3 Status Chip -->
-          <div class="mt-7 inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-m3-surface-container-low border border-m3-outline-variant/60 text-m3-on-surface-variant text-sm font-semibold">
+          <div class="mt-7 inline-flex items-center gap-2.5 px-5 py-2 bg-m3-surface-container-low border border-m3-outline text-m3-on-surface-variant text-sm font-semibold">
             <span class="inline-block w-2.5 h-2.5 rounded-full bg-m3-tertiary animate-pulse"></span>
             <span>磁気カード / NFC (PaSoRi) 読み取り待機中</span>
           </div>
@@ -200,20 +203,20 @@
             {currentResult.roleName || '利用者'}
           </span>
 
-          <div class="text-4xl sm:text-5xl font-extrabold text-m3-on-surface my-2 name-display">
+          <div class="font-magi text-4xl sm:text-5xl font-extrabold text-m3-on-surface my-2 name-display">
             {currentResult.userName} <span class="text-2xl sm:text-3xl font-bold text-m3-on-surface-variant">様</span>
           </div>
           
           {#if currentResult.eventType === 'entry'}
             <!-- 入室: M3 Primary / Tertiary Container -->
-            <div class="w-full rounded-3xl bg-m3-primary-container text-m3-on-primary-container border border-m3-primary/20 py-7 px-6 my-6 shadow-m3-1">
-              <div class="text-6xl sm:text-7xl font-black tracking-widest">入室</div>
+            <div class="w-full bg-m3-primary-container text-m3-on-primary-container border-2 border-m3-primary py-7 px-6 my-6 shadow-m3-2">
+              <div class="font-magi magi-glow text-6xl sm:text-7xl font-black tracking-widest">入室</div>
               <div class="text-sm font-bold text-m3-primary mt-2 tracking-wider uppercase"> Checked In </div>
             </div>
           {:else}
             <!-- 退室: M3 Tertiary / Warning Tonal Container -->
-            <div class="w-full rounded-3xl bg-m3-warning-container text-m3-on-warning-container border border-m3-warning/25 py-7 px-6 my-6 shadow-m3-1">
-              <div class="text-6xl sm:text-7xl font-black tracking-widest">退室</div>
+            <div class="w-full bg-m3-warning-container text-m3-on-warning-container border-2 border-m3-warning py-7 px-6 my-6 shadow-m3-2">
+              <div class="font-magi text-6xl sm:text-7xl font-black tracking-widest">退室</div>
               <div class="text-sm font-bold text-m3-warning mt-2 tracking-wider uppercase"> Checked Out </div>
             </div>
           {/if}
@@ -240,8 +243,8 @@
         <div class="w-full flex flex-col items-center animate-scale-up">
           {#if isRenewalWarning}
             <!-- 今年度未登録 (M3 Warning Container) -->
-            <div class="w-full rounded-3xl bg-m3-warning-container text-m3-on-warning-container border border-m3-warning/30 py-7 px-6 mb-6 shadow-m3-1">
-              <div class="text-4xl sm:text-5xl font-black tracking-wide">今年度未更新</div>
+            <div class="w-full bg-m3-warning-container text-m3-on-warning-container border-2 border-m3-warning py-7 px-6 mb-6 shadow-m3-2">
+              <div class="font-magi text-4xl sm:text-5xl font-black tracking-wide">今年度未更新</div>
               <div class="text-sm font-bold text-m3-warning mt-2">RENEWAL REQUIRED</div>
             </div>
             <div class="text-2xl sm:text-3xl font-bold text-m3-on-warning-container leading-relaxed max-w-xl">
@@ -249,8 +252,8 @@
             </div>
           {:else}
             <!-- 未登録 / 認証エラー (M3 Error Container) -->
-            <div class="w-full rounded-3xl bg-m3-error-container text-m3-on-error-container border border-m3-error/30 py-7 px-6 mb-6 shadow-m3-1">
-              <div class="text-5xl sm:text-6xl font-black tracking-widest">エラー</div>
+            <div class="w-full bg-m3-error-container text-m3-on-error-container border-2 border-m3-error py-7 px-6 mb-6 shadow-m3-2">
+              <div class="font-magi text-5xl sm:text-6xl font-black tracking-widest">エラー</div>
               <div class="text-sm font-bold text-m3-error mt-2">AUTHENTICATION FAILED</div>
             </div>
             <div class="text-2xl sm:text-3xl font-bold text-m3-error leading-relaxed max-w-xl">

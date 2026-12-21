@@ -252,12 +252,12 @@
 
 <!-- M3 Dialog Scrim (No backdrop-blur for smooth rendering) -->
 <div 
-  class="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 animate-fade"
+  class="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50 animate-fade"
   on:click|self={onClose}
 >
-  <!-- M3 Dialog Container (rounded-[28px]) -->
-  <div 
-    class="bg-m3-surface-container-lowest border border-m3-outline-variant rounded-[28px] p-7 w-full shadow-m3-3 {isConfirmed ? 'max-w-3xl' : 'max-w-xl'}"
+  <!-- ダイアログ本体（角型・MAGIフレーム） -->
+  <div
+    class="magi-frame bg-m3-surface-container-lowest border-2 border-m3-primary p-7 w-full shadow-m3-3 {isConfirmed ? 'max-w-3xl' : 'max-w-xl'}"
     on:click|stopPropagation
   >
     <!-- ヘッダー -->
@@ -267,7 +267,7 @@
           ⚠️
         </div>
         <div>
-          <h3 class="text-lg font-bold text-m3-on-surface">管理メニュー</h3>
+          <h3 class="font-magi text-lg font-bold tracking-wider text-m3-on-surface">管理メニュー</h3>
           <p class="text-xs text-m3-on-surface-variant font-medium">台帳照合・番号整理・システム設定・CSV移行・ログ管理</p>
         </div>
       </div>

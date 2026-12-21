@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "osuccgate-wails-dev",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "set \"OSUCCGATE_DB_PATH=%TEMP%\\osuccgate-dev.db\"&& cd osuccgate && wails dev"],
+      "port": 34115
+    }
+  ]
+}

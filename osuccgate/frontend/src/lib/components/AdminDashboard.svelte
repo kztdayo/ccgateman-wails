@@ -349,16 +349,16 @@
   <!-- ==============================================================
        画面左側：M3 Navigation Drawer (Surface Container Low + Pill Indicator)
        ============================================================== -->
-  <aside class="w-64 bg-m3-surface-container-low text-m3-on-surface flex flex-col flex-shrink-0 z-20 border-r border-m3-outline-variant/50">
+  <aside class="w-64 bg-m3-surface-container-low text-m3-on-surface flex flex-col flex-shrink-0 z-20 border-r-2 border-m3-primary/70">
     <!-- システムヘッダー -->
     <div class="h-18 py-4 flex items-center px-5 gap-3.5">
-      <div class="w-10 h-10 rounded-2xl bg-m3-primary-container text-m3-on-primary-container flex items-center justify-center flex-shrink-0 shadow-m3-1">
+      <div class="magi-hex w-11 h-11 text-m3-primary flex items-center justify-center flex-shrink-0">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
         </svg>
       </div>
       <div>
-        <h1 class="text-sm font-bold text-m3-on-surface tracking-tight">入退室管理システム</h1>
+        <h1 class="font-magi text-sm font-bold text-m3-on-surface tracking-wider">入退室管理システム</h1>
         <p class="text-[11px] font-semibold text-m3-primary">クリエイトセンター</p>
       </div>
     </div>
@@ -373,7 +373,7 @@
       <button 
         type="button"
         on:click={() => activeTab = 'dashboard'}
-        class="dads-focus w-full flex items-center gap-3.5 px-4 py-3 text-sm rounded-full transition-colors duration-150 {activeTab === 'dashboard' ? 'bg-m3-secondary-container text-m3-on-secondary-container font-bold' : 'text-m3-on-surface-variant font-medium hover:bg-m3-surface-container-high hover:text-m3-on-surface'}"
+        class="dads-focus w-full flex items-center gap-3.5 px-4 py-3 text-sm rounded-full transition-colors duration-150 {activeTab === 'dashboard' ? 'bg-m3-primary text-m3-on-primary font-bold' : 'text-m3-on-surface-variant font-medium hover:bg-m3-surface-container-high hover:text-m3-on-surface'}"
       >
         <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
@@ -385,7 +385,7 @@
       <button 
         type="button"
         on:click={() => activeTab = 'logs'}
-        class="dads-focus w-full flex items-center gap-3.5 px-4 py-3 text-sm rounded-full transition-colors duration-150 {activeTab === 'logs' ? 'bg-m3-secondary-container text-m3-on-secondary-container font-bold' : 'text-m3-on-surface-variant font-medium hover:bg-m3-surface-container-high hover:text-m3-on-surface'}"
+        class="dads-focus w-full flex items-center gap-3.5 px-4 py-3 text-sm rounded-full transition-colors duration-150 {activeTab === 'logs' ? 'bg-m3-primary text-m3-on-primary font-bold' : 'text-m3-on-surface-variant font-medium hover:bg-m3-surface-container-high hover:text-m3-on-surface'}"
       >
         <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -397,7 +397,7 @@
       <button 
         type="button"
         on:click={() => activeTab = 'inside'}
-        class="dads-focus w-full flex items-center justify-between px-4 py-3 text-sm rounded-full transition-colors duration-150 {activeTab === 'inside' ? 'bg-m3-secondary-container text-m3-on-secondary-container font-bold' : 'text-m3-on-surface-variant font-medium hover:bg-m3-surface-container-high hover:text-m3-on-surface'}"
+        class="dads-focus w-full flex items-center justify-between px-4 py-3 text-sm rounded-full transition-colors duration-150 {activeTab === 'inside' ? 'bg-m3-primary text-m3-on-primary font-bold' : 'text-m3-on-surface-variant font-medium hover:bg-m3-surface-container-high hover:text-m3-on-surface'}"
       >
         <div class="flex items-center gap-3.5">
           <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -406,7 +406,7 @@
           <span>在室中メンバー</span>
         </div>
         {#if currentInsideNum > 0}
-          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full {activeTab === 'inside' ? 'bg-m3-primary text-m3-on-primary' : 'bg-m3-tertiary-container text-m3-on-tertiary-container'}">
+          <span class="px-2.5 py-0.5 text-xs font-bold rounded-full {activeTab === 'inside' ? 'bg-m3-surface-container-lowest text-m3-primary' : 'bg-m3-tertiary-container text-m3-on-tertiary-container'}">
             {currentInsideNum}
           </span>
         {/if}
@@ -416,7 +416,7 @@
       <button 
         type="button"
         on:click={() => activeTab = 'users'}
-        class="dads-focus w-full flex items-center gap-3.5 px-4 py-3 text-sm rounded-full transition-colors duration-150 {activeTab === 'users' ? 'bg-m3-secondary-container text-m3-on-secondary-container font-bold' : 'text-m3-on-surface-variant font-medium hover:bg-m3-surface-container-high hover:text-m3-on-surface'}"
+        class="dads-focus w-full flex items-center gap-3.5 px-4 py-3 text-sm rounded-full transition-colors duration-150 {activeTab === 'users' ? 'bg-m3-primary text-m3-on-primary font-bold' : 'text-m3-on-surface-variant font-medium hover:bg-m3-surface-container-high hover:text-m3-on-surface'}"
       >
         <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
@@ -469,12 +469,12 @@
   <!-- ==============================================================
        メインコンテンツエリア (M3 Surface)
        ============================================================== -->
-  <div class="flex-1 flex flex-col min-w-0 overflow-hidden bg-m3-surface">
+  <div class="magi-grid flex-1 flex flex-col min-w-0 overflow-hidden bg-m3-surface">
 
-    <!-- 上部 M3 Top App Bar (スクロール負荷軽減のためソリッド背景を適用) -->
-    <header class="h-16 bg-m3-surface-container-lowest border-b border-m3-outline-variant/50 flex items-center justify-between px-8 flex-shrink-0 z-10">
+    <!-- 上部 Top App Bar (スクロール負荷軽減のためソリッド背景を適用) -->
+    <header class="h-16 bg-m3-surface-container-lowest border-b-2 border-m3-primary/70 flex items-center justify-between px-8 flex-shrink-0 z-10">
       <div class="flex items-center gap-3">
-        <h2 class="text-lg font-bold text-m3-on-surface tracking-tight">
+        <h2 class="font-magi text-lg font-bold text-m3-on-surface tracking-wider">
           {activeTab === 'dashboard' ? 'ダッシュボード' : activeTab === 'logs' ? '入退室履歴' : activeTab === 'inside' ? '在室中メンバー' : 'ユーザー管理'}
         </h2>
         <!-- M3 Assist Chip: 対象施設 -->

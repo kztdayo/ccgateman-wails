@@ -55,21 +55,21 @@
 
 <!-- M3 Dialog Scrim & Container -->
 <div 
-  class="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 animate-fade"
+  class="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50 animate-fade"
   on:click|self={onCancel}
 >
-  <div 
-    class="bg-m3-surface-container-lowest border border-m3-outline-variant rounded-[28px] p-8 max-w-md w-full shadow-m3-3 text-center"
+  <div
+    class="magi-frame bg-m3-surface-container-lowest border-2 border-m3-primary p-8 max-w-md w-full shadow-m3-3 text-center"
     on:click|stopPropagation={() => pinInput?.focus()}
   >
     <!-- M3 Hero Icon in Secondary/Primary Container -->
-    <div class="w-16 h-16 bg-m3-primary-container text-m3-on-primary-container rounded-2xl flex items-center justify-center mx-auto mb-5">
+    <div class="magi-hex w-16 h-16 text-m3-primary flex items-center justify-center mx-auto mb-5">
       <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
       </svg>
     </div>
     
-    <h2 class="text-2xl font-bold text-m3-on-surface mb-1.5">管理者認証</h2>
+    <h2 class="font-magi magi-glow text-2xl font-bold tracking-widest text-m3-on-surface mb-1.5">管理者認証</h2>
     <p class="text-m3-on-surface-variant text-sm mb-6">管理者PINコードを入力してください</p>
 
     {#if errorMessage}

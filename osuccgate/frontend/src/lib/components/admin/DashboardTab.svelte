@@ -310,24 +310,24 @@
             <!-- 背景グリッド & 目盛り数値 (動的スケール) -->
             <g class="text-m3-on-surface-variant text-[10px] font-mono">
               <!-- 最大値ライン -->
-              <line x1="40" y1="45" x2="500" y2="45" stroke="#E6E8EE" stroke-width="1" />
-              <text x="32" y="49" text-anchor="end" fill="#74777F">{chartMax}回</text>
+              <line x1="40" y1="45" x2="500" y2="45" stroke="#3A2208" stroke-width="1" />
+              <text x="32" y="49" text-anchor="end" fill="#C98A45">{chartMax}回</text>
               
               <!-- 3/4ライン -->
-              <line x1="40" y1="81" x2="500" y2="81" stroke="#E6E8EE" stroke-width="1" />
-              <text x="32" y="85" text-anchor="end" fill="#74777F">{Math.round(chartMax * 0.75)}回</text>
+              <line x1="40" y1="81" x2="500" y2="81" stroke="#3A2208" stroke-width="1" />
+              <text x="32" y="85" text-anchor="end" fill="#C98A45">{Math.round(chartMax * 0.75)}回</text>
               
               <!-- 1/2ライン -->
-              <line x1="40" y1="117" x2="500" y2="117" stroke="#E6E8EE" stroke-width="1" />
-              <text x="32" y="121" text-anchor="end" fill="#74777F">{Math.round(chartMax * 0.5)}回</text>
+              <line x1="40" y1="117" x2="500" y2="117" stroke="#3A2208" stroke-width="1" />
+              <text x="32" y="121" text-anchor="end" fill="#C98A45">{Math.round(chartMax * 0.5)}回</text>
               
               <!-- 1/4ライン -->
-              <line x1="40" y1="154" x2="500" y2="154" stroke="#E6E8EE" stroke-width="1" />
-              <text x="32" y="158" text-anchor="end" fill="#74777F">{Math.round(chartMax * 0.25)}回</text>
+              <line x1="40" y1="154" x2="500" y2="154" stroke="#3A2208" stroke-width="1" />
+              <text x="32" y="158" text-anchor="end" fill="#C98A45">{Math.round(chartMax * 0.25)}回</text>
               
               <!-- ゼロ基準線 -->
-              <line x1="40" y1="190" x2="500" y2="190" stroke="#C4C6D0" stroke-width="1.5" />
-              <text x="32" y="194" text-anchor="end" fill="#74777F">0</text>
+              <line x1="40" y1="190" x2="500" y2="190" stroke="#7A4A10" stroke-width="1.5" />
+              <text x="32" y="194" text-anchor="end" fill="#C98A45">0</text>
             </g>
 
             <!-- 各期間の棒グラフ (SQL集計による実数を描画) -->
@@ -341,8 +341,8 @@
                     y={190 - slot.entries * chartScale} 
                     width={slot.barWidth} 
                     height={slot.entries * chartScale} 
-                    rx="4" 
-                    fill="#0B57D0" 
+                    rx="0" 
+                    fill="#FF6B00" 
                   />
                   <text 
                     x={slot.entryX + slot.barWidth / 2} 
@@ -350,7 +350,7 @@
                     text-anchor="middle" 
                     font-size="9" 
                     font-weight="bold" 
-                    fill="#0B57D0"
+                    fill="#FF6B00"
                   >{slot.entries}</text>
                 {/if}
 
@@ -362,8 +362,8 @@
                     y={190 - slot.exits * chartScale} 
                     width={slot.barWidth} 
                     height={slot.exits * chartScale} 
-                    rx="4" 
-                    fill="#B3261E" 
+                    rx="0" 
+                    fill="#FF2D4A" 
                   />
                   <text 
                     x={slot.exitX + slot.barWidth / 2} 
@@ -371,12 +371,12 @@
                     text-anchor="middle" 
                     font-size="9" 
                     font-weight="bold" 
-                    fill="#B3261E"
+                    fill="#FF2D4A"
                   >{slot.exits}</text>
                 {/if}
 
                 <!-- X軸ラベル -->
-                <text x={slot.centerX} y="208" text-anchor="middle" font-size="10" fill="#44474E">
+                <text x={slot.centerX} y="208" text-anchor="middle" font-size="10" fill="#C98A45">
                   {slot.label}
                 </text>
               </g>

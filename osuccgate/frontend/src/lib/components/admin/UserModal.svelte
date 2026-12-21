@@ -307,12 +307,12 @@
 {#if isOpen}
   <!-- M3 Dialog Scrim (No backdrop-blur for smooth rendering) -->
   <div 
-    class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 select-auto animate-fade"
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 select-auto animate-fade"
     on:click|self={onClose}
   >
-    <!-- M3 Dialog Container (rounded-[28px]) -->
-    <div 
-      class="bg-m3-surface-container-lowest rounded-[28px] shadow-m3-3 border border-m3-outline-variant w-full max-w-lg overflow-hidden max-h-[90vh] flex flex-col select-text"
+    <!-- ダイアログ本体（角型） -->
+    <div
+      class="bg-m3-surface-container-lowest shadow-m3-3 border-2 border-m3-primary w-full max-w-lg overflow-hidden max-h-[90vh] flex flex-col select-text"
       on:click|stopPropagation
     >
       <!-- モーダルヘッダー -->
@@ -324,7 +324,7 @@
             </svg>
           </div>
           <div>
-            <h3 class="text-base font-bold text-m3-on-surface">
+            <h3 class="font-magi text-base font-bold tracking-wider text-m3-on-surface">
               {mode === 'create' ? '利用者新規登録' : (mode === 'renewal' ? `利用者登録の更新（${currentFiscalYear}年度）` : '利用者情報の編集')}
             </h3>
             <p class="text-[11px] text-m3-on-surface-variant font-medium">
@@ -524,14 +524,14 @@
   <!-- 登録番号 (No) 変更確認＆再帰的重複解消モーダル -->
   {#if isConfirmOpen && chainResult}
     <div
-      class="fixed inset-0 z-[60] flex items-center justify-center bg-black/55 p-4 select-auto animate-fade"
+      class="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-4 select-auto animate-fade"
       on:click|self={closeConfirmModal}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="confirm-admin-no-title"
-        class="bg-m3-surface-container-lowest rounded-[28px] shadow-m3-3 border border-m3-outline-variant w-full max-w-xl overflow-hidden max-h-[88vh] flex flex-col select-text"
+        class="bg-m3-surface-container-lowest shadow-m3-3 border-2 border-m3-primary w-full max-w-xl overflow-hidden max-h-[88vh] flex flex-col select-text"
         on:click|stopPropagation
       >
         <div class="px-6 pt-5 pb-4 border-b border-m3-outline-variant bg-m3-surface-container-low flex items-center justify-between gap-3">
